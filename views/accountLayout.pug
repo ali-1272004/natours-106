@@ -1,0 +1,60 @@
+extends base
+
+mixin account-link(href, icon, label, active, disabled)
+  if disabled
+    span.account-nav__link.account-nav__link--disabled(aria-disabled="true" title="Coming soon")
+      span.material-symbols-outlined(aria-hidden="true")= icon
+      span= label
+  else
+    a.account-nav__link(class=active ? 'is-active' : '', href=href, aria-current=active ? 'page' : null)
+      span.material-symbols-outlined(aria-hidden="true")= icon
+      span= label
+
+block append styles
+  link(rel="stylesheet" href="/css/account.css")
+
+block append iconStyles
+  link(
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+  )
+
+block content
+  .account-page
+    nav.account-mobile-nav(aria-label="Account sections")
+      +account-link('/me', 'settings', 'Settings', activeAccountSection === 'settings', false)
+      +account-link('/my-tours', 'luggage', 'My bookings', activeAccountSection === 'bookings', false)
+      +account-link(null, 'star', 'My reviews', false, true)
+      +account-link(null, 'credit_card', 'Billing', false, true)
+      if user.role === 'admin'
+        span.account-mobile-nav__divider(aria-hidden="true")
+        span.account-mobile-nav__label Admin
+        +account-link('#manage-tours', 'map', 'Manage tours', false, false)
+        +account-link('#manage-users', 'group', 'Manage users', false, false)
+        +account-link('#manage-reviews', 'star', 'Manage reviews', false, false)
+        +account-link('#manage-bookings', 'work', 'Manage bookings', false, false)
+
+    main.account-main
+      .account-layout
+        aside.account-sidebar(aria-label="Account navigation")
+          nav.account-sidebar__nav(aria-label="Personal account")
+            +account-link('/me', 'settings', 'Settings', activeAccountSection === 'settings', false)
+            +account-link('/my-tours', 'luggage', 'My bookings', activeAccountSection === 'bookings', false)
+            +account-link(null, 'star', 'My reviews', false, true)
+            +account-link(null, 'credit_card', 'Billing', false, true)
+          if user.role === 'admin'
+            .account-sidebar__divider(aria-hidden="true")
+
+            nav.account-sidebar__nav(aria-label="Admin management")
+              .account-sidebar__heading
+                span Admin
+                span.account-sidebar__optional Optional
+              +account-link('#manage-tours', 'map', 'Manage tours', false, false)
+              +account-link('#manage-users', 'group', 'Manage users', false, false)
+              +account-link('#manage-reviews', 'rate_review', 'Manage reviews', false, false)
+              +account-link('#manage-bookings', 'work', 'Manage bookings', false, false)
+
+        section.account-content(aria-labelledby="account-heading")
+          block accountContent
+
+block footer

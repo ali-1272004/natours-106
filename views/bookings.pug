@@ -1,0 +1,69 @@
+extends accountLayout
+
+block append styles
+  link(rel="stylesheet" href="/css/bookings.css")
+
+block accountContent
+  header.account-intro.bookings-intro
+    span.bookings-eyebrow Your journey, beautifully kept
+    h1#account-heading My bookings
+    p Every reservation is the beginning of a new story. Your confirmed tours and trip details are gathered here.
+
+  if bookings.length
+    .bookings-list(aria-label="Your booked tours")
+      each booking in bookings
+        article.booking-card
+          a.booking-card__image(href=`/tour/${booking.tour.slug}` aria-label=`View ${booking.tour.name}`)
+            img(
+              src=`/images/tours/${booking.tour.imageCover}`
+              alt=booking.tour.name
+              loading="lazy"
+            )
+            span.booking-card__image-shade(aria-hidden="true")
+            span.booking-card__image-label Your escape awaits
+
+          .booking-card__details
+            .booking-card__topline
+              span.booking-card__reference= `Reservation ${booking._id.toString().slice(-8).toUpperCase()}`
+              span.booking-status(class=booking.paid ? 'booking-status--paid' : 'booking-status--pending')
+                span.booking-status__dot(aria-hidden="true")
+                = booking.paid ? 'Confirmed' : 'Payment pending'
+
+            h2
+              a(href=`/tour/${booking.tour.slug}`)= booking.tour.name
+            p.booking-card__summary= booking.tour.summary
+
+            .booking-card__highlights
+              .booking-highlight
+                span.material-symbols-outlined(aria-hidden="true") schedule
+                span
+                  small Duration
+                  strong= `${booking.tour.duration} days`
+              .booking-highlight
+                span.material-symbols-outlined(aria-hidden="true") location_on
+                span
+                  small Departure
+                  strong= booking.tour.startLocation && booking.tour.startLocation.description ? booking.tour.startLocation.description : 'See itinerary'
+              .booking-highlight
+                span.material-symbols-outlined(aria-hidden="true") star
+                span
+                  small Guest rating
+                  strong= `${booking.tour.ratingsAverage.toFixed(1)} / 5`
+
+            footer.booking-card__footer
+              .booking-card__booked
+                span Booked on
+                strong= new Date(booking.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+              .booking-card__price
+                span Your total
+                strong= new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(booking.price)
+              a.booking-card__action(href=`/tour/${booking.tour.slug}`)
+                span View itinerary
+                span.material-symbols-outlined(aria-hidden="true") arrow_forward
+  else
+    section.booking-empty
+      span.booking-empty__icon.material-symbols-outlined(aria-hidden="true") travel_explore
+      span.bookings-eyebrow The world is waiting
+      h2 Your next story starts here.
+      p You don't have any tours booked yet. Find a journey that speaks to you and we'll save it here.
+      a.account-button-primary(href="/tours") Explore the tours

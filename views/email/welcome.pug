@@ -1,0 +1,27 @@
+extends baseEmail
+
+block preheader
+  | Your Natours account is ready. Let’s find somewhere unforgettable.
+
+block content
+  p.email-eyebrow YOUR NEXT CHAPTER
+  h1.email-title Welcome to a world
+    br
+    |  beyond the ordinary.
+  p.email-greeting Hello #{firstName},
+  p.email-copy
+    | We’re delighted you’re here. Natours is for curious travelers who believe
+    | the best memories are made a little off the beaten path.
+  p.email-copy
+    | From quiet mountain mornings to wild coastlines, your next remarkable
+    | escape is closer than you think. Whenever you’re ready, we’ll help you
+    | find the journey that feels like yours.
+  table.email-cta-wrap(role='presentation' cellpadding='0' cellspacing='0')
+    tr
+      td
+        a.email-cta(href=`${url}` target='_blank' rel='noopener') EXPLORE YOUR JOURNEYS
+  p.email-note Your next story is waiting to be written.
+  p.email-signoff
+    | With wanderlust,
+    br
+    strong The Natours team

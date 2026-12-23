@@ -1,0 +1,47 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    meta(name="theme-color" content="#172329")
+    title Natours | #{title}
+    link(rel="preconnect" href="https://fonts.googleapis.com")
+    link(rel="preconnect" href="https://fonts.gstatic.com" crossorigin)
+    link(
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    )
+    link(rel="stylesheet" href="/css/error.css")
+  body
+    - const isNotFound = statusCode === 404
+    main.error-page
+      .error-card
+        .error-card__content
+          .error-kicker
+            span.error-kicker__line
+            span= isNotFound ? 'A DETOUR ON THE JOURNEY' : 'A MOMENTARY DETOUR'
+
+          h1.error-title= isNotFound ? 'This path ends here.' : 'The journey hit a pause.'
+          p.error-message= msg
+
+          .error-actions
+            a.error-button(href="/")
+              span Return home
+              span.error-button__arrow(aria-hidden="true") ↗
+            a.error-secondary-link(href="/tours") Explore all journeys
+
+        .error-card__art(aria-hidden="true")
+          .error-art__caption NATOURS FIELD NOTES
+          .error-art__compass
+            .error-art__orbit.error-art__orbit--outer
+            .error-art__orbit.error-art__orbit--inner
+            svg.error-art__route(viewBox="0 0 240 240" fill="none")
+              path(d="M47 176C77 173 80 119 117 126C150 132 153 67 193 62")
+              circle(cx="47" cy="176" r="5")
+              circle(cx="193" cy="62" r="5")
+            span.error-art__north N
+            span.error-art__code= statusCode || 500
+          p.error-art__note
+            | Even the finest journeys
+            br
+            | take an unexpected turn.

@@ -1,0 +1,22 @@
+.toastify.luxury-toast {
+  max-width: min(420px, calc(100vw - 32px));
+  padding: 16px 20px;
+  border: 1px solid rgba(201, 173, 122, 0.4);
+  border-left: 4px solid var(--color-primary-light);
+  border-radius: 10px;
+  background: linear-gradient(135deg, #1b272d, #172329) !important;
+  color: var(--color-white);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.toastify.luxury-toast--error {
+  border-left-color: var(--color-accent);
+}
+
+.toastify.luxury-toast .toast-close {
+  color: var(--color-muted);
+  opacity: 0.85;
+}

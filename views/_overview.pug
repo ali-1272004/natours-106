@@ -1,0 +1,110 @@
+block append styles
+  link(rel="stylesheet" href="/css/overview.css")
+main.page(class=showBreadcrumb ? 'page--with-breadcrumb' : '')
+    .wrap
+      if showBreadcrumb
+        nav.breadcrumb.overview-breadcrumb(aria-label="Breadcrumb")
+          ol
+            li
+              a(href="/") Home
+              i.fa-solid.fa-chevron-right(aria-hidden="true")
+            li(aria-current="page") All Tours
+
+      section.head
+        div
+          .place The collection
+          h1
+            | Every journey,
+            br
+            | curated.
+        p
+          | Hand-built itineraries led by expert guides, with small groups
+          | and unhurried pacing. Filter by difficulty or sort by what
+          | matters most to you.
+
+      section.toolbar(aria-label="Filter and sort tours")
+        .chips(role="group" aria-label="Difficulty")
+          button.chip(type="button" data-filter="all" aria-pressed="true") All
+          button.chip(type="button" data-filter="easy" aria-pressed="false") Easy
+          button.chip(type="button" data-filter="medium" aria-pressed="false") Medium
+          button.chip(type="button" data-filter="difficult" aria-pressed="false") Difficult
+
+        .sort
+          span.count(aria-live="polite")
+            b#count= tours.length
+            |  tours
+
+          label(for="sort") Sort by
+          select#sort
+            option(value="featured") Featured
+            option(value="price-asc") Price: low to high
+            option(value="price-desc") Price: high to low
+            option(value="rating") Top rated
+
+      section.grid#grid(aria-label="Tours")
+        if tours.length
+          each tour in tours
+            article.tour(
+              data-difficulty=tour.difficulty
+              data-price=tour.price
+              data-rating=tour.ratingsAverage
+            )
+              .tour-img
+                img(
+                  src=`/images/tours/${tour.imageCover}`
+                  alt=tour.name
+                )
+
+              .tour-content
+                .tour-top
+                  h2= tour.name
+
+                  .price
+                    span From
+                    strong= `$${tour.price}`
+
+                p.tour-sum= tour.summary
+
+                .chips-row
+                  span.tag.diff(class=`${tour.difficulty}`)= tour.difficulty
+                  span.tag.rating
+                    span.rating-star(aria-hidden="true")
+                      i.fa-solid.fa-star
+                    |  #{tour.ratingsAverage} (#{tour.ratingsQuantity})
+
+                .tour-facts
+                  .fact
+                    span.fact-icon
+                      i.fa-solid.fa-clock(aria-hidden="true")
+                    div
+                      small Duration
+                      strong= `${tour.duration} days`
+
+                  .fact
+                    span.fact-icon
+                      i.fa-solid.fa-location-dot(aria-hidden="true")
+                    div
+                      small Location
+                      strong= tour.startLocation.description
+
+                  .fact
+                    span.fact-icon
+                      i.fa-solid.fa-people-group(aria-hidden="true")
+                    div
+                      small Group size
+                      strong= `${tour.maxGroupSize} people`
+
+                  .fact
+                    span.fact-icon
+                      i.fa-solid.fa-route(aria-hidden="true")
+                    div
+                      small Stops
+                      strong= `${tour.locations.length} stops`
+
+                a.book(href=`/tour/${tour.slug}`)
+                  | Explore journey
+                  i.fa-solid.fa-arrow-right(aria-hidden="true")
+        else
+          .empty
+            h2 No tours available
+            p Check back soon for our upcoming journeys.

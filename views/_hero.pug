@@ -1,0 +1,78 @@
+
+if tours && tours.length
+  section.hero#hero
+    .bg.on#bgA
+    .bg#bgB
+
+    .stage
+      .info#info
+        .place#place
+        h1#title
+        p.sum#summary
+
+        dl.facts
+          div
+            dt Duration
+            dd#fDays
+          div
+            dt Difficulty
+            dd#fDiff
+          div
+            dt Rating
+            dd#fRate
+          div
+            dt From
+            dd#fPrice
+
+        a.cta#cta(href="#") View this tour
+
+      .rail
+        .track#track
+          each tour, index in tours
+            button.card(
+              data-slug=tour.slug
+              data-name=tour.name
+              data-place=tour.startLocation.description
+              data-summary=tour.summary
+              data-days=tour.duration + ' days'
+              data-diff=tour.difficulty[0].toUpperCase() + tour.difficulty.slice(1)
+              data-rating=tour.ratingsAverage
+              data-price='$' + tour.price.toLocaleString('en-US')
+              data-img='/images/tours/' + tour.imageCover
+              aria-label=tour.name
+            )
+              img(
+                src=`/images/tours/${tour.imageCover}`
+                alt=""
+                loading=index === 0 ? 'eager' : 'lazy'
+              )
+              .cap
+                b= tour.name
+                span= tour.startLocation.description
+
+    .controls
+      .arrows
+        button#prev(aria-label="Previous tour")
+          svg(viewBox="0 0 24 24")
+            path(d="M15 5l-7 7 7 7")
+
+        button#next(aria-label="Next tour")
+          svg(viewBox="0 0 24 24")
+            path(d="M9 5l7 7-7 7")
+
+      .count
+        b#cur 1
+        |  /
+        span#tot
+
+      .slide-picker(role="group" aria-label="Select a tour")
+        each tour, index in tours
+          button(
+            type="button"
+            data-slide=index
+            aria-label='Go to ' + tour.name
+            aria-current=index === 0 ? 'true' : 'false'
+          )
+
+      .bar(aria-hidden="true")
+        i#prog

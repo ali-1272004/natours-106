@@ -1,0 +1,107 @@
+
+link(rel="stylesheet" href="/css/footer.css")
+
+footer.footer
+  .footer-main
+    .footer-container
+
+      // Brand section
+      .footer-brand
+        a.footer-logo(href="/") Natours
+          span .
+
+        p.brand-description
+          | Discover extraordinary places, experience unforgettable adventures,
+          | and create stories that last a lifetime.
+
+        .footer-socials
+          a.social-link(href="#" aria-label="Instagram")
+            svg(viewBox="0 0 24 24" fill="none")
+              rect(x="3" y="3" width="18" height="18" rx="5")
+              circle(cx="12" cy="12" r="4")
+              circle(cx="17.5" cy="6.5" r=".8" fill="currentColor")
+
+          a.social-link(href="#" aria-label="Facebook")
+            svg(viewBox="0 0 24 24" fill="none")
+              path(d="M14 8h3V4h-3a5 5 0 0 0-5 5v3H6v4h3v4h4v-4h3l1-4h-4V9a1 1 0 0 1 1-1Z")
+
+          a.social-link(href="#" aria-label="X")
+            svg(viewBox="0 0 24 24" fill="none")
+              path(d="M5 4l14 16M19 4 5 20M5 4h4l10 16h-4L5 4Z")
+
+      // Navigation columns
+      .footer-links
+        .footer-column
+          h3 Explore
+          ul
+            li
+              a(href="/") Home
+            li
+              a(href="/tours") All tours
+            li
+              a(href="/about") About us
+            li
+              a(href="/login") My account
+
+        .footer-column
+          h3 Destinations
+          ul
+            li
+              a(href="/tours?difficulty=easy") Nature escapes
+            li
+              a(href="/tours?category=adventure") Adventures
+            li
+              a(href="/tours?category=sea") Coastal trips
+            li
+              a(href="/tours?category=city") City experiences
+
+        .footer-column
+          h3 Get in touch
+          ul
+            li
+              a(href="mailto:hello@natours.com") hello@natours.com
+            li
+              a(href="/about") Our story
+            li
+              a(href="/about#contact") Contact us
+            li
+              a(href="/about#faq") FAQs
+
+  // Newsletter section
+  .footer-newsletter
+    .footer-container.newsletter-inner
+      .newsletter-content
+        span.eyebrow STAY INSPIRED
+        h2 Your next adventure
+          br
+          | starts here.
+        p
+          | Get travel inspiration, exclusive offers, and stories
+          | from destinations worth discovering.
+
+      form.newsletter-form(action="/newsletter" method="POST")
+        label(for="footer-email") Your email address
+        .newsletter-input
+          input(
+            type="email"
+            name="email"
+            id="footer-email"
+            placeholder="Enter your email"
+            required
+          )
+          button(type="submit" aria-label="Subscribe to newsletter")
+            span Subscribe
+            span.arrow ↗
+        small We respect your privacy. Unsubscribe anytime.
+
+  // Footer bottom
+  .footer-bottom
+    .footer-container.bottom-inner
+      p.copyright
+        | © #{new Date().getFullYear()} Natours. All rights reserved.
+
+      .footer-bottom-links
+        a(href="/privacy") Privacy policy
+        a(href="/terms") Terms of service
+
+      p.footer-credit Crafted for the curious.

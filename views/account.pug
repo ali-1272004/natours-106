@@ -1,0 +1,137 @@
+extends accountLayout
+
+block append styles
+  link(rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastify-js/1.12.0/toastify.min.css")
+  link(rel="stylesheet" href="/css/toast.css")
+
+block accountContent
+  header.account-intro
+    h1#account-heading Your account
+    p Welcome back, #{user.name}. Refine your expedition details and keep your account credentials secure.
+
+  article.account-card#account-settings
+    header.account-card__heading
+      h2 Profile settings
+      p Your name, email address, and portrait appear on private tour itineraries and reviews.
+
+    form.account-form#profile-form
+      .account-photo-row
+        button.account-photo(
+          type="button"
+          aria-label="Choose new profile photo"
+          data-photo-trigger
+        )
+          img(
+            src=`/images/users/${user.photo}`
+            alt=`${user.name} profile photo`
+            data-avatar-preview
+          )
+          span.material-symbols-outlined.account-photo__icon(aria-hidden="true") photo_camera
+        input.account-file-input#photo-upload(
+          type="file"
+          accept="image/*"
+          aria-label="Choose a new profile photo"
+          data-photo-input
+        )
+        .account-photo-copy
+          button.account-button-secondary(type="button" data-photo-trigger) Choose new photo
+          span JPG or PNG, square portrait recommended.
+
+      .account-fields.account-fields--split
+        label.account-field(for="profile-name")
+          span Name
+          input#profile-name(
+            type="text"
+            value=`${user.name}`
+            autocomplete="name"
+            required
+            name="name"
+          )
+
+        label.account-field(for="profile-email")
+          span Email address
+          .account-input-icon
+            span.material-symbols-outlined(aria-hidden="true")
+            input#profile-email(
+              type="email"
+              value=`${user.email}`
+              autocomplete="email"
+              inputmode="email"
+              required
+              name="email"
+            )
+
+      .account-form__footer
+        span.account-status#profile-status(role="status" aria-live="polite")
+        button.account-button-primary(type="submit")
+          span Save settings
+
+  article.account-card
+    header.account-card__heading
+      h2 Password change
+      p Update your password periodically to protect your bookings and payment methods.
+
+    form.account-form#password-form
+      .account-fields
+        label.account-field.account-field--current(for="current-password")
+          span Current password
+          .account-input-icon.account-input-icon--password
+            input#current-password(
+              type="password"
+              placeholder="••••••••••••"
+              autocomplete="current-password"
+              required
+            )
+            button.account-password-toggle(
+              type="button"
+              aria-label="Show current password"
+              data-password-toggle="current-password"
+            )
+              span.material-symbols-outlined(aria-hidden="true") visibility
+
+      .account-fields.account-fields--split
+        label.account-field(for="new-password")
+          span New password
+          .account-input-icon.account-input-icon--password
+            input#new-password(
+              type="password"
+              placeholder="••••••••••••"
+              autocomplete="new-password"
+              minlength="8"
+              required
+            )
+            button.account-password-toggle(
+              type="button"
+              aria-label="Show new password"
+              data-password-toggle="new-password"
+            )
+              span.material-symbols-outlined(aria-hidden="true") visibility
+
+        label.account-field(for="confirm-password")
+          span Confirm password
+          .account-input-icon.account-input-icon--password
+            input#confirm-password(
+              type="password"
+              placeholder="••••••••••••"
+              autocomplete="new-password"
+              minlength="8"
+              required
+            )
+            button.account-password-toggle(
+              type="button"
+              aria-label="Show confirm password"
+              data-password-toggle="confirm-password"
+            )
+              span.material-symbols-outlined(aria-hidden="true") visibility
+
+      .account-form__footer
+        span.account-status#password-status(role="status" aria-live="polite")
+        button.account-button-primary#password-submit-btn(type="submit")
+          span Save password
+
+block append scripts
+  script(src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.22.0/axios.min.js" defer)
+  script(src="https://cdnjs.cloudflare.com/ajax/libs/toastify-js/1.12.0/toastify.min.js" defer)
+  script(src="/js/toast.js" defer)
+  script(src="/js/account.js" defer)
+  script(src="/js/updateSettings.js" defer)

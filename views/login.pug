@@ -1,0 +1,94 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title Natours | Log in
+    link(rel="stylesheet" href="/css/auth.css")
+    link(rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css")
+    link(rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastify-js/1.12.0/toastify.min.css")
+    link(rel="stylesheet" href="/css/toast.css")
+  body
+    .auth-split-wrapper
+      //- Left Hero Side
+      .auth-hero-side
+        a.auth-brand(href="/") Natours.
+        .auth-hero-content
+          span.eyebrow(style="color: #65aa9a; font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; display: block; margin-bottom: 15px;") Welcome Back
+          h2 Discover extraordinary journeys.
+          p Sign in to access your curated itineraries, manage your bookings, and continue your travel story.
+        .auth-socials
+          a.auth-social-icon(href="#" aria-label="Instagram")
+            i.fa-brands.fa-instagram(aria-hidden="true")
+          a.auth-social-icon(href="#" aria-label="Facebook")
+            i.fa-brands.fa-facebook-f(aria-hidden="true")
+          a.auth-social-icon(href="#" aria-label="Twitter")
+            i.fa-brands.fa-x-twitter(aria-hidden="true")
+
+      //- Right Form Side
+      .auth-form-side
+        .auth-form-container
+          .auth-breadcrumb
+            a(href="/") Home
+            span /
+            span Log in
+
+          .auth-form-header
+            h1 Log in
+
+          if error
+            .auth-alert.auth-alert--error= error
+
+          if success
+            .auth-alert.auth-alert--success= success
+
+          form.auth-form(action="/login" method="POST" novalidate)
+            .form-group
+              label.form-label(for="email") Email address
+              .form-input-wrapper
+                input.form-input(
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="user@gmail.com"
+                  required
+                )
+
+            .form-group
+              label.form-label(for="password") Password
+              .form-input-wrapper
+                input.form-input(
+                  type="password"
+                  id="password"
+                  name="password"
+                  placeholder="••••••••"
+                  required
+                )
+                button.password-toggle(
+                  type="button"
+                  id="loginPasswordToggle"
+                  aria-label="Show password"
+                  aria-controls="password"
+                  aria-pressed="false"
+                )
+                  i.fa-solid.fa-eye(aria-hidden="true")
+
+            .form-options
+              label.checkbox-wrapper
+                input(type="checkbox" name="remember" value="true")
+                span.checkbox-check(aria-hidden="true")
+                  i.fa-solid.fa-check
+                span Remember me
+              a.forgot-link(href="/forgot-password") Forgot password?
+
+            .auth-submit
+              button.btn-luxury(type="submit") Log in
+
+          .auth-switch-prompt
+            span Don't have an account?
+            a(href="/signup") Sign up
+      
+    script(src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.22.0/axios.min.js" defer)
+    script(src="https://cdnjs.cloudflare.com/ajax/libs/toastify-js/1.12.0/toastify.min.js")
+    script(src="/js/toast.js" defer)
+    script(src="/js/login.js" defer)

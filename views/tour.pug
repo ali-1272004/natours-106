@@ -1,0 +1,276 @@
+extends base
+
+mixin star-icons(rating)
+  - const roundedRating = Math.round(rating)
+  each star in [1, 2, 3, 4, 5]
+    i(class=star <= roundedRating ? 'fa-solid fa-star' : 'fa-regular fa-star')
+
+mixin tour-fact(icon, label, value)
+  .tour-fact
+    i(class=icon aria-hidden="true")
+    div
+      span.label= label
+      strong= value
+
+block append head 
+  link(href="https://api.mapbox.com/mapbox-gl-js/v3.36.0/mapbox-gl.css" rel="stylesheet")
+  script(src="https://api.mapbox.com/mapbox-gl-js/v3.36.0/mapbox-gl.js")
+
+block append styles
+  link(rel="stylesheet" href="/css/tour.css")
+block append iconStyles
+  link(
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+  )
+  link(rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastify-js/1.12.0/toastify.min.css")
+  link(rel='stylesheet' href='/css/toast.css')
+
+block content
+  main.tour-page
+    //- Hero and gallery
+    section.tour-hero
+      .tour-hero__slides
+        if tour.images && tour.images.length
+          each image, index in tour.images
+            .tour-hero__slide(
+              class=index === 0 ? 'is-active' : ''
+              style=`background-image: url('/images/tours/${image}')`
+              data-index=index
+            )
+        else
+          .tour-hero__slide.is-active(
+            style=`background-image: url('/images/tours/${tour.imageCover}')`
+          )
+
+      .tour-hero__overlay
+      .tour-hero__content.container
+        nav.breadcrumb(aria-label="Breadcrumb")
+          ol
+            li
+              a(href="/") Home
+              i.fa-solid.fa-chevron-right(aria-hidden="true")
+            li
+              a(href="/tours") Tours
+              i.fa-solid.fa-chevron-right(aria-hidden="true")
+            li(aria-current="page")= tour.name
+
+        .tour-hero__main
+          .tour-meta
+            .tour-location
+              i.fa-solid.fa-location-dot(aria-hidden="true")
+              span= tour.startLocation.description
+            span.difficulty-badge(class=`difficulty-${tour.difficulty}`)= tour.difficulty
+
+          h1= tour.name
+
+          .tour-rating
+            strong= tour.ratingsAverage
+            i.fa-solid.fa-star(aria-hidden="true")
+            span= `${tour.ratingsQuantity} reviews`
+            span.meta-separator •
+            span= `${tour.duration} days`
+            span.meta-separator •
+            span= `${tour.maxGroupSize} max group`
+
+          p.tour-summary= tour.summary
+
+          .tour-facts
+            +tour-fact('fa-regular fa-clock', 'Duration', `${tour.duration} days`)
+            +tour-fact('fa-solid fa-location-dot', 'Location', tour.startLocation.description)
+            +tour-fact('fa-solid fa-people-group', 'Group size', `${tour.maxGroupSize} people`)
+            +tour-fact('fa-solid fa-route', 'Stops', `${tour.locations.length} locations`)
+
+        if tour.images && tour.images.length > 1
+          .tour-gallery(aria-label="Tour image gallery")
+            each image, index in tour.images
+              button.tour-gallery__thumb(
+                type="button"
+                data-index=index
+                aria-label=`View image ${index + 1}`
+                aria-pressed=index === 0 ? 'true' : 'false'
+                style=`background-image: url('/images/tours/${image}')`
+              )
+
+      a.scroll-cue(href="#tour-content" aria-label="Scroll to tour details")
+        i.fa-solid.fa-chevron-down(aria-hidden="true")
+
+    //- Main content
+    .tour-layout.container#tour-content
+      article.tour-content
+        //- Route and locations
+        section.tour-section.map-section#map
+          .section-heading
+            .eyebrow Explore the journey
+            h2 Tour route & locations
+            p Follow the route and explore each stop along the way.
+
+          .map-card
+            .map-tabs(role="tablist" aria-label="Map views")
+              button.map-tab.is-active(
+                type="button"
+                role="tab"
+                aria-selected="true"
+                data-view="route"
+              )
+                i.fa-solid.fa-route(aria-hidden="true")
+                | Route overview
+              button.map-tab(
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-view="stops"
+              )
+                i.fa-solid.fa-location-dot(aria-hidden="true")
+                | All stops
+
+            #tour-map(aria-label="Interactive tour route map" role="application" data-locations=`${JSON.stringify(tour.locations)}`)
+            .map-legend
+              span
+                i.legend-dot.legend-dot--start
+                | Starting point
+              span
+                i.legend-dot.legend-dot--stop
+                | Tour stops
+
+            .route-summary
+              .route-stat
+                span.label Starting point
+                strong= tour.startLocation.description
+              .route-stat
+                span.label Total stops
+                strong= tour.locations.length
+
+            .stops-list#stops-list
+              each location, index in tour.locations
+                button.stop-item(
+                  type="button"
+                  data-index=index
+                  data-lat=location.coordinates && location.coordinates[1]
+                  data-lng=location.coordinates && location.coordinates[0]
+                )
+                  span.stop-number= index + 1
+                  span.stop-copy
+                    strong= location.description
+                    small= location.day ? `Day ${location.day}` : `Stop ${index + 1}`
+                  i.fa-solid.fa-crosshairs(aria-hidden="true")
+
+        //- Reviews
+        section.tour-section.reviews-section#reviews
+          .section-heading
+            .eyebrow Guest experiences
+            h2 Reviews
+            p Honest stories from travelers who have joined this journey.
+
+          .reviews-overview
+            .reviews-score
+              strong= tour.ratingsAverage
+              .stars(aria-label=`${tour.ratingsAverage} out of 5 stars`)
+                +star-icons(tour.ratingsAverage)
+              span= `Based on ${tour.ratingsQuantity} reviews`
+
+          if reviews && reviews.length
+            .reviews-list
+              each review in reviews
+                article.review-card
+                  .review-card__header
+                    .reviewer
+                      img.reviewer-avatar(
+                        src=`/images/users/${review.user.photo || 'default.jpg'}`
+                        alt=review.user.name
+                        loading="lazy"
+                      )
+                      div
+                        strong= review.user.name
+                        small= new Date(review.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+                    .review-stars(aria-label=`${review.rating} out of 5 stars`)
+                      +star-icons(review.rating)
+                  p.review-text= review.review
+                  if review.reply
+                    .review-reply
+                      strong
+                        i.fa-solid.fa-reply(aria-hidden="true")
+                        |  Response from Natours
+                      p= review.reply
+          else
+            p.empty-state No reviews have been submitted for this tour yet.
+
+        //- Related tours
+        if relatedTours && relatedTours.length
+          section.tour-section.related-section#related
+            .section-heading
+              .eyebrow Continue exploring
+              h2 You might also like
+              p Discover another journey from our collection.
+
+            .related-grid
+              each relatedTour in relatedTours
+                a.related-card(href=`/tour/${relatedTour.slug}`)
+                  .related-card__image
+                    img(
+                      src=`/images/tours/${relatedTour.imageCover}`
+                      alt=relatedTour.name
+                      loading="lazy"
+                    )
+                    span.difficulty-badge(class=`difficulty-${relatedTour.difficulty}`)= relatedTour.difficulty
+                  .related-card__body
+                    span.related-location= relatedTour.startLocation.description
+                    h3= relatedTour.name
+                    .related-card__meta
+                      strong= `$${relatedTour.price.toLocaleString()}`
+                      span
+                        i.fa-solid.fa-star(aria-hidden="true")
+                        |  #{relatedTour.ratingsAverage}
+
+      //- Sticky booking card
+      aside.booking-panel#booking
+        .booking-panel__inner
+          .booking-heading
+            span.eyebrow Your next adventure
+            h2 Book this tour
+
+          .booking-price
+            span.label From
+            strong= `$${tour.price.toLocaleString()}`
+            span / person
+
+          .booking-guarantee
+            i.fa-solid.fa-shield-halved(aria-hidden="true")
+            span Best price guarantee
+
+          button.book-btn(
+            type="button"
+            data-tour-slug=tour.slug
+            data-tour-id=tour._id
+            data-already-booked=alreadyBooked ? 'true' : 'false'
+          )
+            = alreadyBooked ? 'Already booked' : 'Reserve your place'
+            i.fa-solid.fa-arrow-up-right-from-square(aria-hidden="true")
+
+          p.booking-note A thoughtfully curated journey, reserved just for you.
+
+          .booking-actions
+            button.share-btn.copy-link(type="button" aria-label="Copy tour link")
+              i.fa-solid.fa-link(aria-hidden="true")
+              | Copy link
+            a.share-btn(href=`mailto:?subject=${encodeURIComponent(tour.name)}&body=${encodeURIComponent('Take a look at this Natours journey: ' + tour.name)}`)
+              i.fa-regular.fa-envelope(aria-hidden="true")
+              | Share
+
+  //- Mobile map dialog
+  #mapModal.map-modal(hidden role="dialog" aria-modal="true" aria-labelledby="map-modal-title")
+    button.map-modal__backdrop.map-modal-backdrop(type="button" aria-label="Close map")
+    .map-modal__dialog
+      .map-modal__header
+        h2#map-modal-title Tour map
+        button.modal-close(type="button" aria-label="Close map")
+          i.fa-solid.fa-xmark(aria-hidden="true")
+      #map-canvas-modal.map-modal__canvas
+      p#modal-stop-info.map-modal__footer
+
+block append scripts
+  script(src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.22.0/axios.min.js" defer)
+  script(src="https://cdnjs.cloudflare.com/ajax/libs/toastify-js/1.12.0/toastify.min.js")
+  script(src="/js/toast.js" defer)
+  script(src="/js/tour.js" defer)
+  script(src="/js/mapbox.js" defer)

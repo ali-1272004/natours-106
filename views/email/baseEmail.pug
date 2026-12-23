@@ -1,0 +1,39 @@
+doctype html
+html(lang='en')
+  head
+    meta(charset='UTF-8')
+    meta(name='viewport' content='width=device-width, initial-scale=1.0')
+    meta(name='x-apple-disable-message-reformatting')
+    title= subject
+    style(type='text/css')
+      include ../../public/css/email.css
+  body.email-body
+    .email-preheader
+      block preheader
+        | Welcome to Natours. Your next great journey starts here.
+    table.email-shell(role='presentation' width='100%' cellpadding='0' cellspacing='0')
+      tr
+        td.email-shell__cell(align='center')
+          table.email-card(role='presentation' width='600' cellpadding='0' cellspacing='0')
+            tr
+              td.email-brand
+                table(role='presentation' width='100%' cellpadding='0' cellspacing='0')
+                  tr
+                    td.email-brand__name
+                      span.email-brand__mark(aria-hidden='true') ◇
+                      |  Natours
+                    td.email-brand__edition(align='right') JOURNEYS, THOUGHTFULLY MADE
+            tr
+              td.email-rule
+            tr
+              td.email-content
+                block content
+            tr
+              td.email-rule
+            tr
+              td.email-footer
+                p.email-footer__brand Natours
+                p.email-footer__copy
+                  | A little more wonder, a little farther from ordinary.
+                p.email-footer__legal
+                  | You’re receiving this email because you have an account with Natours.

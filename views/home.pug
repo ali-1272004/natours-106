@@ -1,0 +1,16 @@
+extends base
+
+block append iconStyles
+    link(
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    )
+
+block content 
+    include _hero
+    include _overview
+
+block append scripts
+    script(src="/js/hero.js" defer)
+    script(src="/js/overview.js" defer)
+    

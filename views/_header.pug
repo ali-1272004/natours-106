@@ -1,0 +1,32 @@
+header.nav
+  .nav-container
+    .nav-brand-group
+      a.logo(href="/" aria-label="Natours home")
+        svg.logo__mark(viewBox="0 0 28 28" fill="none" aria-hidden="true")
+          path(d="M14 3L25 22H3L14 3Z")
+          path.logo__mark-inner(d="M9.5 22L14 13.5L18.5 22")
+        span Natours
+      nav.nav-primary(aria-label="Primary site navigation")
+        a(href="/tours") All tours
+
+    ul.nav-actions
+      if user
+        li.nav-user
+          a(href="/me" aria-label=`${user.name}'s account`)
+            img.nav-user-photo(
+              src=`/images/users/${user.photo || 'default.jpg'}`
+              alt=`${user.name}'s profile photo`
+              data-avatar-preview
+            )
+            span.nav-user-name= user.name.split(' ')[0]
+        li
+          form.nav-logout-form(action="/logout" method="POST")
+            button.nav-logout(type="submit")
+              svg.nav-logout-icon(viewBox="0 0 24 24" fill="none" aria-hidden="true")
+                path(d="M10 17l5-5-5-5M15 12H3M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6")
+              span Log out
+      else
+        li
+          a(href="/login") Log in
+        li
+          a.signup(href="/signup") Sign up
